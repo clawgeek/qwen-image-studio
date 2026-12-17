@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>overview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #06060b; }
+  .overview {
+    position: relative;
+    width: 1600px; height: 900px;
+    overflow: hidden;
+    background: #08080f;
+    font-family: 'Noto Sans CJK SC', system-ui, sans-serif;
+    color: #f4f4f8;
+  }
+  .glow-a, .glow-b {
+    position: absolute; border-radius: 50%;
+  }
+  .glow-a {
+    width: 1100px; height: 760px; left: -320px; top: -400px;
+    background: radial-gradient(circle, rgba(123,108,255,.42), rgba(123,108,255,0) 66%);
+  }
+  .glow-b {
+    width: 1000px; height: 700px; right: -340px; top: 60px;
+    background: radial-gradient(circle, rgba(51,214,255,.22), rgba(51,214,255,0) 68%);
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(110% 80% at 25% 10%, #000 25%, transparent 80%);
+  }
+  .content { position: relative; padding: 64px 80px 56px; height: 100%; display: flex; flex-direction: column; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: .22em; color: #8f93ab; text-transform: uppercase;
+  }
+  h1 {
+    margin-top: 16px;
+    font-size: 52px; line-height: 1.14; font-weight: 700; letter-spacing: -.015em;
+    background: linear-gradient(96deg, #ffffff 10%, #ddd8ff 52%, #9d8dff 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { margin-top: 14px; font-size: 18px; color: #9ba0b6; line-height: 1.6; }
+
+  .steps { display: flex; gap: 16px; margin-top: 40px; }
+  .step {
+    flex: 1;
+    position: relative;
+    padding: 22px 22px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+  }
+  .step .no {
+    font-size: 12px; letter-spacing: .12em; color: #8b80ff; font-weight: 600;
+  }
+  .step h3 { margin-top: 10px; font-size: 20px; font-weight: 600; }
+  .step p { margin-top: 8px; font-size: 13.5px; line-height: 1.7; color: #9aa0b6; }
+  .step .icon {
+    position: absolute; right: 18px; top: 18px;
+    width: 30px; height: 30px; border-radius: 9px;
+    display: grid; place-items: center;
+    font-size: 14px; color: #cfc9ff;
+    background: rgba(123,108,255,.16);
+    border: 1px solid rgba(157,141,255,.24);
+  }
+
+  .flow-title {
+    margin-top: 44px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px; letter-spacing: .16em; color: #858aa0;
+  }
+  .flow-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.12), transparent); }
+
+  .flow { display: flex; align-items: stretch; gap: 10px; margin-top: 18px; }
+  .node {
+    flex: 1;
+    padding: 16px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.035);
+    text-align: center;
+  }
+  .node b { display: block; font-size: 15px; font-weight: 600; }
+  .node span { display: block; margin-top: 6px; font-size: 11.5px; color: #8d92a8; line-height: 1.5; }
+  .node.accent {
+    border-color: rgba(157,141,255,.38);
+    background: linear-gradient(180deg, rgba(123,108,255,.2), rgba(123,108,255,.06));
+  }
+  .arrow { display: grid; place-items: center; width: 22px; color: #4c5065; font-size: 16px; }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 18px;
+    margin-top: 38px;
+  }
+  .feat { display: flex; gap: 12px; align-items: flex-start; }
+  .feat .dot {
+    flex: none; margin-top: 6px;
+    width: 7px; height: 7px; border-radius: 2px;
+    background: linear-gradient(140deg, #7b6cff, #33d6ff);
+  }
+  .feat b { font-size: 14.5px; font-weight: 600; }
+  .feat p { font-size: 12px; color: #8b90a6; line-height: 1.6; margin-top: 2px; }
+
+  .quickstart { display: flex; align-items: center; gap: 20px; margin-top: 34px; }
+  .quickstart .qs-title { font-size: 13px; letter-spacing: .16em; color: #858aa0; flex: none; }
+  .term {
+    flex: 1;
+    display: flex; align-items: center; gap: 22px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(0,0,0,.35);
+    font-family: ui-monospace, 'Noto Sans Mono', monospace;
+    font-size: 13px; color: #b9bed2;
+  }
+  .term b { color: #6f7488; font-weight: 400; margin-right: 6px; }
+  .term span { color: #cfc9ff; }
+  .foot {
+    margin-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: #6f7488;
+  }
+  .foot .tag {
+    padding: 5px 10px; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.03);
+    color: #a7abbd;
+  }
+</style>
+</head>
+<body>
+<div class="overview" id="overview">
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="grid"></div>
+
+  <div class="content">
+    <div class="eyebrow">Qwen Image Studio · Overview</div>
+    <h1>从参考图到成品，一条流水线</h1>
+    <p class="lede">前端只管创作与对比，后端负责排队、推理与归档 —— 刷新页面、关掉浏览器，任务都不会丢。</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="icon">↑</div>
+        <div class="no">STEP 01</div>
+        <h3>上传参考图</h3>
+        <p>拖拽、点击或直接粘贴，最多 3 张；手机照片自动纠正方向并转 sRGB。</p>
+      </div>
+      <div class="step">
+        <div class="icon">✎</div>
+        <div class="no">STEP 02</div>
+        <h3>写编辑指令</h3>
+        <p>一句话描述要改什么，主体保持不变；可指定比例、高清、生成数量与种子。</p>
+      </div>
+      <div class="step">
+        <div class="icon">◷</div>
+        <div class="no">STEP 03</div>
+        <h3>排队推理</h3>
+        <p>服务端队列按并发逐个执行，实时进度、可随时取消；失败可一键重试。</p>
+      </div>
+      <div class="step">
+        <div class="icon">◨</div>
+        <div class="no">STEP 04</div>
+        <h3>对比与归档</h3>
+        <p>滑杆对比前后效果，下载或直接“用作参考图”二次编辑，历史自动沉淀。</p>
+      </div>
+    </div>
+
+    <div class="flow-title">ARCHITECTURE</div>
+    <div class="flow">
+      <div class="node"><b>Vue 3 前端</b><span>参数面板 · 对比画布 · 队列/历史</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>Express API</b><span>上传 · 任务 · SSE · 静态托管</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>任务队列</b><span>并发控制 · 进度 · 取消 · 重启恢复</span></div>
+      <div class="arrow">→</div>
+      <div class="node accent"><b>Provider 适配层</b><span>AI Studio 星河社区 / 本地 Mock</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>存储与归档</b><span>SQLite 元数据 + 本地图片</span></div>
+    </div>
+
+    <div class="features">
+      <div class="feat"><span class="dot"></span><div><b>主体一致性编辑</b><p>只改描述的区域，人物长相与服装不乱</p></div></div>
+      <div class="feat"><span class="dot"></span><div><b>多图合成</b><p>两张人像合成合影，多角度产品并排</p></div></div>
+      <div class="feat"><span class="dot"></span><div><b>参数可复现</b><p>锁定种子，同一指令稳定复现同一张</p></div></div>
+      <div class="feat"><span class="dot"></span><div><b>移动端可用</b><p>窄屏自动堆叠，手机上也能上传与对比</p></div></div>
+      <div class="feat"><span class="dot"></span><div><b>一条命令启动</b><p>pnpm dev 同时拉起前后端，零外部依赖</p></div></div>
+      <div class="feat"><span class="dot"></span><div><b>可插拔模型</b><p>换服务端只改一个 Provider 文件</p></div></div>
+    </div>
+
+    <div class="quickstart">
+      <div class="qs-title">30 秒上手</div>
+      <div class="term">
+        <div><b>$</b><span>pnpm install</span></div>
+        <div><b>$</b><span>cp .env.example .env</span></div>
+        <div><b>$</b><span>pnpm dev</span></div>
+        <div><b>→</b><span>http://localhost:5173</span></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>Qwen-Image-Edit-2511 · Apache 2.0 · 本项目为独立复刻实现，与阿里通义 / 百度飞桨无隶属关系</span>
+      <span class="tag">TypeScript 全栈 · MIT License</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
